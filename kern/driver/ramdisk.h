@@ -1,0 +1,21 @@
+
+
+#include <loongarch.h>
+#include <ide.h>
+
+/* defined in ldscript */
+#ifndef LAB8_EX2
+    #define CHECK_INITRD_EXIST() (0)
+    #define INITRD_SIZE() (0)
+#else
+    extern char _initrd_begin[], _initrd_end[];
+
+    bool check_initrd();
+
+    #define CHECK_INITRD_EXIST() (_initrd_end != _initrd_begin)
+    #define INITRD_SIZE() (_initrd_end - _initrd_begin)
+
+    void ramdisk_init_struct(struct ide_device* dev);
+#endif
+
+
